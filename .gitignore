@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+
+# Odoo source (cloned separately)
+odoo_19/
+odoo_18/
+
+# Local config and secrets
+odoo.conf
+.env
+
+# Logs and local data
+*.log
+filestore/
+*.dump
+
+# OS
+.DS_Store
+Thumbs.db

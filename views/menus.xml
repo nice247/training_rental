@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="rental_root"
+              name="Rentals"
+    />
+    <menuitem id="rental_order"
+              name="Orders"
+              parent="rental_root"
+              action="action_rental_order"
+              sequence="10"
+    />
+    <menuitem id="rental_equipment"
+              name="Equipments"
+              parent="rental_root"
+              action="action_rental_equipment"
+              sequence="20"
+              />
+</odoo>

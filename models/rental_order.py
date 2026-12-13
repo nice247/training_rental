@@ -5,6 +5,7 @@ from odoo import fields, models
 class RentalOrder(models.Model):
     _name = 'rental.order'
     _description = 'Rental Order'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
 
     name = fields.Char(
         string='Reference',
@@ -24,3 +25,16 @@ class RentalOrder(models.Model):
         ('done', 'Done'),
         ('cancel', 'Cancelled')
     ])
+    line_ids = fields.One2many('rental.order.line', 'order_id', string='Equipments')
+
+class RentalOrderLine(models.Model):
+    _name = 'rental.order.line'
+    _description = 'Rental Order Line'
+    order_id = fields.Many2one(
+        'rental.order',
+        required=True,
+    )
+    equipment_id = fields.Many2one('rental.equipment', required=True)
+    quantity = fields.Float(string='Quantity', default=1)
+
+    daily_rate = fields.Float(string='Daily Rate')

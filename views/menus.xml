@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <menuitem id="rental_root"
-              name="Rentals"
+              name="Rentals" sequence="0"
     />
     <menuitem id="rental_order"
               name="Orders"

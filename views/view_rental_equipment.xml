@@ -5,6 +5,7 @@
         <field name="model">rental.equipment</field>
         <field name="arch" type="xml">
             <list>
+                <field name="code"/>
                 <field name="name"/>
                 <field name="daily_rate"/>
                 <field name="status"/>
@@ -19,8 +20,9 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <field name="status" widget="statusbar"
-                           option="{'clickable':'1'}"/>
+                    <button name="action_maintenance" type="object" string="Maintenance" class="btn-primary" invisible="status != 'available'"/>
+                    <button name="action_available" type="object" string="Available" class="btn-success" invisible="status not in 'maintenance'"/>
+                    <field name="status" widget="statusbar"/>
                 </header>
                 <sheet>
                     <dev class="oe_title">
@@ -28,6 +30,7 @@
                             <field name="name" placeholder="enter the equipment name"/>
                         </h1>
                     </dev>
+                    <field name="code" placeholder="enter a unique code"/>
                     <group>
                         <group>
                             <field name="daily_rate"/>
@@ -68,6 +71,6 @@
     <record id="action_rental_equipment" model="ir.actions.act_window">
         <field name="name">Rental Equipments</field>
         <field name="res_model">rental.equipment</field>
-        <field name="view_mode">list</field>
+        <field name="view_mode">list,form</field>
     </record>
 </odoo>

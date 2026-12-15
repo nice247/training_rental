@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <record id="view_rental_order" model="ir.ui.view">
+    <record id="view_rental_order_list" model="ir.ui.view">
         <field name="name">rental.order.list</field>
         <field name="model">rental.order</field>
         <field name="arch" type="xml">
@@ -20,17 +20,30 @@
         <field name="arch" type="xml">
             <form>
                 <header>
-                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="status != 'draft'"/>
-                    <button name="action_done" type="object" string="Done" class="btn-success" invisible="status == 'confirm'"/>
-                    <button name="action_cancel" type="object" string="Cancel" class="btn-danger" invisible="status in ['done', 'cancel']"/>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="status != 'draft'"/>
+                    <button name="action_done" type="object" string="Done" class="btn-success"
+                            invisible="status != 'confirmed'"/>
+                    <button name="action_cancel" type="object" string="Cancel" class="btn-danger"
+                            invisible="status in ['done', 'cancel']"/>
                     <field name="status" widget="statusbar"/>
                 </header>
                 <sheet>
-                    <dev class="oe_title">
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_related_customer" type="object"
+                                icon="fa-list" invisible="not customer_id">
+                            <field name="customer_order_count" widget="statinfo" string="Orders"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Done" bg_color="text_bg_success"
+                            invisible="status != 'done'"/>
+                    <widget name="web_ribbon" title="Canceled" bg_color="text_bg_danger"
+                            invisible="status != 'cancel'"/>
+                    <div class="oe_title">
                         <h1>
                             <field name="name"/>
                         </h1>
-                    </dev>
+                    </div>
                     <group>
                         <group>
                             <field name="customer_id"/>
@@ -64,12 +77,13 @@
         <field name="arch" type="xml">
             <search>
                 <field name="name"/>
+                <field name="customer_id"/>
                 <filter name="draft" string="Draft"
-                        domain="[('status','=','draft')]"/>
-                <filter name="done" string="Done"
-                        domain="[('status','=','done')]"/>
+                        domain="[('status', '=', 'draft')]"/>
                 <filter name="confirmed" string="Confirmed"
-                        domain="[('status','=','confirmed')]"/>
+                        domain="[('status', '=', 'confirmed')]"/>
+                <filter name="done" string="Done"
+                        domain="[('status', '=', 'done')]"/>
                 <group>
                     <filter name="group_status" string="Status"
                             context="{'group_by': 'status'}"/>
@@ -77,7 +91,6 @@
             </search>
         </field>
     </record>
-
 
     <record id="action_rental_order" model="ir.actions.act_window">
         <field name="name">Rental Orders</field>

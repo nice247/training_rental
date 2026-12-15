@@ -1,5 +1,5 @@
 from odoo import fields, models, api
-from odoo.exceptions import ValidationError
+from odoo.exceptions import ValidationError, UserError
 
 
 class RentalOrder(models.Model):
@@ -37,6 +37,9 @@ class RentalOrder(models.Model):
         default=fields.Date.today(),
         readonly=True
     )
+    customer_order_count = fields.Integer(
+        compute='_compute_customer_order_count'
+    )
 
     @api.depends('line_ids.amount')
     def _compute_total_price(self):
@@ -63,12 +66,39 @@ class RentalOrder(models.Model):
             for line in order.line_ids:
                 line.equipment_id.status = 'rented'
 
+    def action_related_customer(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': 'Customer Orders',
+            'res_model': 'rental.order',
+            'view_mode': 'list,form',
+            'domain': [('customer_id', '=', self.customer_id.id)],
+            'context': {'default_customer_id': self.customer_id.id},
+        }
+
+    @api.depends('customer_id')
+    def _compute_customer_order_count(self):
+        for order in self:
+            order.customer_order_count = self.env['rental.order'].search_count(
+                [('customer_id', '=', order.customer_id.id)]
+            ) if order.customer_id else 0
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             if vals.get('name', 'New') == 'New':
                 vals['name'] = self.env['ir.sequence'].next_by_code('rental.order') or 'New'
         return super(RentalOrder, self).create(vals_list)
+
+    def unlink(self):
+        for order in self:
+            if order.status != 'draft':
+                raise UserError(
+                    f"You cannot delete order {order.name} because it is not in Draft state. "
+                "Cancel it instead."
+                )
+        return super().unlink()
 
 
 class RentalOrderLine(models.Model):

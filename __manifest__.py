@@ -8,6 +8,7 @@
         'data/ir_seq.xml',
         'views/view_rental_order.xml',
         'views/view_rental_equipment.xml',
+        'views/res_partner_views.xml',
         'views/menus.xml'
     ],
     'application': True,

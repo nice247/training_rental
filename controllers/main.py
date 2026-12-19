@@ -9,10 +9,12 @@ MAX_LIMIT = 100
 
 
 def _json(data, status=200):
+    """Return a JSON response with the given data and HTTP status."""
     return request.make_json_response(data, status=status)
 
 
 def _error(message, status=400):
+    """Return a JSON error response with the given message and status."""
     return _json({'error': message}, status)
 
 
@@ -20,6 +22,7 @@ def _handle_errors(func):
     """Turn Odoo exceptions into clean JSON error responses."""
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
+        """Run the route and convert Odoo exceptions into JSON errors."""
         try:
             return func(*args, **kwargs)
         except AccessError as exc:
@@ -32,6 +35,7 @@ def _handle_errors(func):
 
 
 def _read_body():
+    """Return the JSON body of the request as a dict, or None if it is invalid."""
     try:
         body = json.loads(request.httprequest.get_data() or b'{}')
     except ValueError:
@@ -40,6 +44,7 @@ def _read_body():
 
 
 def _page_params(params):
+    """Return the (limit, offset) pair of the query params, or (None, None) if invalid."""
     try:
         limit = min(max(int(params.get('limit', 20)), 1), MAX_LIMIT)
         offset = max(int(params.get('offset', 0)), 0)
@@ -49,6 +54,7 @@ def _page_params(params):
 
 
 def _equipment_to_dict(equipment):
+    """Serialize an equipment record to a dictionary."""
     return {
         'id': equipment.id,
         'name': equipment.name,
@@ -60,6 +66,7 @@ def _equipment_to_dict(equipment):
 
 
 def _order_to_dict(order):
+    """Serialize an order record, with its lines, to a dictionary."""
     return {
         'id': order.id,
         'reference': order.name,
@@ -108,6 +115,7 @@ class RentalAPI(http.Controller):
     @http.route('/api/rental/equipment/<int:equipment_id>', type='http', auth='user', methods=['GET'])
     @_handle_errors
     def equipment_detail(self, equipment_id):
+        """Return the details of one equipment."""
         equipment = request.env['rental.equipment'].browse(equipment_id)
         if not equipment.exists():
             return _error('Equipment not found.', 404)
@@ -139,6 +147,7 @@ class RentalAPI(http.Controller):
     @http.route('/api/rental/orders/<int:order_id>', type='http', auth='user', methods=['GET'])
     @_handle_errors
     def order_detail(self, order_id):
+        """Return the details of one order with its lines."""
         order = request.env['rental.order'].browse(order_id)
         if not order.exists():
             return _error('Order not found.', 404)

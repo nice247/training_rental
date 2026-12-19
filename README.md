@@ -19,7 +19,10 @@ It includes a full rental workflow, a customer smart button, an Arabic translati
   - Only draft orders can be deleted
 - **Equipment actions**: move equipment to maintenance or make it available again
 - **Customer smart button** (`res.partner`): number of rentals with a shortcut to the customer's orders
-- **Wizard and report**: rental report wizard with a printable report template
+- **Rental report wizard** (`rental.report.wizard`), opened from the rental orders list/form or from a customer form (customer pre-filled):
+  - Filters: date range (on the order date, in the user's timezone), customer (optional), order status (confirmed + done, confirmed, done, cancelled, all) and equipment tags
+  - Output: **PDF** (orders grouped by customer with subtotals and a grand total) or **Excel** (a *Summary* sheet with one row per order and a *Details* sheet with one row per equipment line, both with totals)
+  - Shows an error when no rental matches the filters
 - **Security**: dedicated groups and access rights (`security/`)
 - **Arabic translation** (`i18n/ar.po`)
 - **JSON API** (see below)
@@ -30,6 +33,7 @@ It includes a full rental workflow, a customer smart button, an Arabic translati
 - Odoo 19 Community
 - Python 3.12
 - PostgreSQL
+- Python packages: `xlsxwriter` (Excel report) and `pytz`, both included in Odoo's requirements
 - Depends on: `base`, `mail`
 
 ## Installation
@@ -156,6 +160,7 @@ training_rental/
 │   ├── rental_order.py      # orders + lines
 │   └── res_partner.py       # rental smart button
 ├── reports/
+│   └── rental_report_templates.xml
 ├── security/
 │   ├── security.xml
 │   └── ir.model.access.csv
@@ -167,5 +172,8 @@ training_rental/
 │   └── test_api.py
 ├── views/
 ├── wizards/
+│   ├── __init__.py
+│   ├── rental_report_wizard.py
+│   └── rental_report_wizard_views.xml
 └── README.md
 ```

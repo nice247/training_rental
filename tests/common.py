@@ -6,6 +6,7 @@ class RentalCommon(TransactionCase):
 
     @classmethod
     def setUpClass(cls):
+        """Create the customers and the equipment used by the tests."""
         super().setUpClass()
         customer_tag = cls.env['res.partner.category'].create({'name': 'Customer'})
         cls.customer = cls.env['res.partner'].create({

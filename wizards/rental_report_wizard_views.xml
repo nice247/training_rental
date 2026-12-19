@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="rental_report_wizard_view_form" model="ir.ui.view">
+        <field name="name">rental.report.wizard.form</field>
+        <field name="model">rental.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Rental Report">
+                <group>
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="customer_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="status_filter"/>
+                        <field name="tag_ids" widget="many2many_tags"
+                               options="{'color_field': 'color', 'no_create': True}"/>
+                        <field name="output_format" widget="radio"
+                               options="{'horizontal': true}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_generate" string="Generate" type="object"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Opened from the rental orders (customer is optional) -->
+    <record id="action_rental_report_wizard" model="ir.actions.act_window">
+        <field name="name">Rental Report</field>
+        <field name="res_model">rental.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_rental_order"/>
+        <field name="binding_view_types">list,form</field>
+    </record>
+
+    <!-- Opened from the customer form (customer is pre-filled) -->
+    <record id="action_rental_report_wizard_partner" model="ir.actions.act_window">
+        <field name="name">Rental Report</field>
+        <field name="res_model">rental.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_customer_id': active_id}</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">form</field>
+    </record>
+
+    <!-- Report button inside the customer smart buttons -->
+    <record id="res_partner_view_form_rental_report" model="ir.ui.view">
+        <field name="name">res.partner.form.rental.report</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="%(action_rental_report_wizard_partner)d"
+                        type="action"
+                        class="oe_stat_button"
+                        icon="fa-file-excel-o"
+                        string="Rental Report"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

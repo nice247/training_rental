@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_rental_customer" model="ir.actions.report">
+        <field name="name">Rental Report</field>
+        <field name="model">rental.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">training_rental.report_rental_customer</field>
+        <field name="report_file">training_rental.report_rental_customer</field>
+        <field name="print_report_name">'Rental Report - %s to %s' % (object.date_from, object.date_to)</field>
+    </record>
+
+    <template id="report_rental_customer">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="result" t-value="report_data[doc.id]"/>
+                <t t-call="web.internal_layout">
+                    <div class="page">
+                        <h2>Rental Report</h2>
+                        <div class="mb-3">
+                            <strong>Period:</strong>
+                            <span t-field="doc.date_from"/> - <span t-field="doc.date_to"/>
+                            <t t-if="doc.customer_id">
+                                &#160;|&#160;<strong>Customer:</strong>
+                                <span t-field="doc.customer_id"/>
+                            </t>
+                            &#160;|&#160;<strong>Status:</strong>
+                            <span t-field="doc.status_filter"/>
+                        </div>
+
+                        <t t-foreach="result['groups']" t-as="group">
+                            <h4 class="mt-4" t-out="group['customer'].display_name"/>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Order Date</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="group['orders']" t-as="item">
+                                        <td t-out="item['order'].name"/>
+                                        <td t-out="item['order'].order_date"
+                                            t-options="{'widget': 'datetime'}"/>
+                                        <td t-out="item['status_label']"/>
+                                        <td class="text-end" t-out="item['total']"
+                                            t-options="{'widget': 'float', 'precision': 2}"/>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr class="fw-bold">
+                                        <td colspan="3" class="text-end">Customer Total</td>
+                                        <td class="text-end" t-out="group['total']"
+                                            t-options="{'widget': 'float', 'precision': 2}"/>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </t>
+
+                        <h4 class="text-end mt-4">
+                            Grand Total:
+                            <span t-out="result['total']"
+                                  t-options="{'widget': 'float', 'precision': 2}"/>
+                        </h4>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

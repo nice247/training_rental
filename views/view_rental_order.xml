@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
+
     <record id="view_rental_order_list" model="ir.ui.view">
         <field name="name">rental.order.list</field>
         <field name="model">rental.order</field>
         <field name="arch" type="xml">
-            <list>
+            <list decoration-muted="status == 'cancel'">
                 <field name="name"/>
                 <field name="customer_id"/>
                 <field name="total_price"/>
                 <field name="order_date"/>
-                <field name="status"/>
+                <field name="status" widget="badge"
+                       decoration-info="status == 'draft'"
+                       decoration-warning="status == 'confirmed'"
+                       decoration-success="status == 'done'"
+                       decoration-danger="status == 'cancel'"/>
             </list>
         </field>
     </record>
@@ -26,7 +31,8 @@
                             invisible="status != 'confirmed'"/>
                     <button name="action_cancel" type="object" string="Cancel" class="btn-danger"
                             invisible="status in ['done', 'cancel']"/>
-                    <field name="status" widget="statusbar"/>
+                    <field name="status" widget="statusbar"
+                           statusbar_visible="draft,confirmed,done"/>
                 </header>
                 <sheet>
                     <div name="button_box" class="oe_button_box">
@@ -37,7 +43,7 @@
                     </div>
                     <widget name="web_ribbon" title="Done" bg_color="text_bg_success"
                             invisible="status != 'done'"/>
-                    <widget name="web_ribbon" title="Canceled" bg_color="text_bg_danger"
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text_bg_danger"
                             invisible="status != 'cancel'"/>
                     <div class="oe_title">
                         <h1>
@@ -46,12 +52,16 @@
                     </div>
                     <group>
                         <group>
-                            <field name="customer_id"/>
+                            <field name="customer_id" options="{'no_create': True}"
+                                   readonly="status != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="order_date"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Equipments">
-                            <field name="line_ids">
+                            <field name="line_ids" readonly="status != 'draft'">
                                 <list editable="bottom">
                                     <field name="equipment_id"/>
                                     <field name="daily_rate"/>
@@ -62,7 +72,7 @@
                             </field>
                         </page>
                     </notebook>
-                    <group>
+                    <group class="oe_subtotal_footer">
                         <field name="total_price"/>
                     </group>
                 </sheet>
@@ -84,9 +94,13 @@
                         domain="[('status', '=', 'confirmed')]"/>
                 <filter name="done" string="Done"
                         domain="[('status', '=', 'done')]"/>
+                <filter name="cancel" string="Cancelled"
+                        domain="[('status', '=', 'cancel')]"/>
                 <group>
                     <filter name="group_status" string="Status"
                             context="{'group_by': 'status'}"/>
+                    <filter name="group_customer" string="Customer"
+                            context="{'group_by': 'customer_id'}"/>
                 </group>
             </search>
         </field>
@@ -96,5 +110,9 @@
         <field name="name">Rental Orders</field>
         <field name="res_model">rental.order</field>
         <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first rental order</p>
+        </field>
     </record>
+
 </odoo>

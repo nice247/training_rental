@@ -1,5 +1,10 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_rental_equipment,access_rental_equipment,model_rental_equipment,base.group_user,1,1,1,1
-access_rental_order,access_rental_order,model_rental_order,base.group_user,1,1,1,1
-access_equipment_tag,access_equipment_tag,model_equipment_tag,base.group_user,1,1,1,1
-access_rental_order_line,access_rental_order_line,model_rental_order_line,base.group_user,1,1,1,1
+access_rental_equipment_user,rental.equipment.user,model_rental_equipment,group_rental_user,1,1,0,0
+access_rental_equipment_manager,rental.equipment.manager,model_rental_equipment,group_rental_manager,1,1,1,1
+access_rental_order_user,rental.order.user,model_rental_order,group_rental_user,1,1,1,0
+access_rental_order_manager,rental.order.manager,model_rental_order,group_rental_manager,1,1,1,1
+access_rental_order_line_user,rental.order.line.user,model_rental_order_line,group_rental_user,1,1,1,1
+access_rental_order_line_manager,rental.order.line.manager,model_rental_order_line,group_rental_manager,1,1,1,1
+access_equipment_tag_user,equipment.tag.user,model_equipment_tag,group_rental_user,1,0,0,0
+access_equipment_tag_manager,equipment.tag.manager,model_equipment_tag,group_rental_manager,1,1,1,1
+access_rental_report_wizard,rental.report.wizard,model_rental_report_wizard,group_rental_user,1,1,1,1

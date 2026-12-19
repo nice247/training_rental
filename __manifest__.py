@@ -1,8 +1,11 @@
 {
     'name': 'Training Rental',
+    'summary': 'Manage equipment rentals, orders and customers',
     'version': '1.0',
+    'category': 'Services',
     'sequence': -1,
-    'depends': ['base','mail'],
+    'license': 'LGPL-3',
+    'depends': ['base', 'mail'],
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
@@ -12,7 +15,7 @@
         'views/res_partner_views.xml',
         'wizards/rental_report_wizard_views.xml',
         'reports/rental_report_templates.xml',
-        'views/menus.xml'
+        'views/menus.xml',
     ],
     'application': True,
     'installable': True,

@@ -1,0 +1,219 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* training_rental
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: training_rental
+#: model:ir.model,name:training_rental.model_rental_equipment
+msgid "Rental Equipment"
+msgstr "معدات الإيجار"
+
+#. module: training_rental
+#: model:ir.model,name:training_rental.model_equipment_tag
+msgid "Equipment Tag"
+msgstr "وسم المعدة"
+
+#. module: training_rental
+#: model:ir.model,name:training_rental.model_rental_order
+msgid "Rental Order"
+msgstr "طلب إيجار"
+
+#. module: training_rental
+#: model:ir.model,name:training_rental.model_rental_order_line
+msgid "Rental Order Line"
+msgstr "سطر طلب الإيجار"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_equipment__name
+msgid "Equipment Name"
+msgstr "اسم المعدة"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_equipment__code
+msgid "Equipment Code"
+msgstr "رمز المعدة"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_equipment__daily_rate
+msgid "Daily Rate"
+msgstr "السعر اليومي"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_equipment__status
+msgid "Status"
+msgstr "الحالة"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_equipment__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_equipment__tag_ids
+msgid "Tags"
+msgstr "الوسوم"
+
+#. module: training_rental
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_equipment__status__available
+msgid "Available"
+msgstr "متاح"
+
+#. module: training_rental
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_equipment__status__rented
+msgid "Rented"
+msgstr "مؤجر"
+
+#. module: training_rental
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_equipment__status__reserved
+msgid "Reserved"
+msgstr "محجوز"
+
+#. module: training_rental
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_equipment__status__maintenance
+msgid "Maintenance"
+msgstr "صيانة"
+
+#. module: training_rental
+#: model:ir.model.constraint,message:training_rental.constraint_rental_equipment__chek_code
+msgid "Equipment Code must be unique"
+msgstr "يجب أن يكون رمز المعدة فريداً"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_equipment_tag__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_equipment_tag__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_order__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_order__customer_id
+msgid "Customer"
+msgstr "العميل"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_order__status
+msgid "Status"
+msgstr "الحالة"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_order__line_ids
+msgid "Equipments"
+msgstr "المعدات"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_order__total_price
+msgid "Total Price"
+msgstr "السعر الإجمالي"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_order__order_date
+msgid "Order Date"
+msgstr "تاريخ الطلب"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_order__customer_order_count
+msgid "Customer Order Count"
+msgstr "عدد طلبات العميل"
+
+#. module: training_rental
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_order__status__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: training_rental
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_order__status__confirmed
+msgid "Confirmed"
+msgstr "مؤكد"
+
+#. module: training_rental
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_order__status__done
+msgid "Done"
+msgstr "منجز"
+
+#. module: training_rental
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_order__status__cancel
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_order_line__order_id
+msgid "Order"
+msgstr "الطلب"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_order_line__equipment_id
+msgid "Equipment"
+msgstr "المعدة"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_order_line__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_order_line__daily_rate
+msgid "Daily Rate"
+msgstr "السعر اليومي"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_order_line__amount
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_rental_order_line__rental_days
+msgid "Rental Days"
+msgstr "أيام الإيجار"
+
+#. module: training_rental
+#: model:ir.model.fields,field_description:training_rental.field_res_partner__rental_count
+msgid "Number of Rentals"
+msgstr "عدد الإيجارات"
+
+#. module: training_rental
+#: code:addons/training_rental/models/rental_equipment.py:0
+msgid "Daily rate must be greater than 0"
+msgstr "يجب أن يكون السعر اليومي أكبر من 0"
+
+#. module: training_rental
+#: code:addons/training_rental/models/rental_order.py:0
+msgid "Equipment '%s' is not available at the moment."
+msgstr "المعدة '%s' غير متاحة حالياً."
+
+#. module: training_rental
+#: code:addons/training_rental/models/rental_order.py:0
+msgid "Customer Orders"
+msgstr "طلبات العميل"
+
+#. module: training_rental
+#: code:addons/training_rental/models/rental_order.py:0
+msgid "You cannot delete order %s because it is not in Draft state. Cancel it instead."
+msgstr "لا يمكنك حذف الطلب %s لأنه ليس في حالة المسودة. قم بإلغائه بدلاً من ذلك."
+
+#. module: training_rental
+#: code:addons/training_rental/models/rental_order.py:0
+msgid "Quantity and rental days must be greater than 0."
+msgstr "يجب أن تكون الكمية وأيام الإيجار أكبر من 0."
+
+#. module: training_rental
+#: code:addons/training_rental/models/res_partner.py:0
+msgid "Rentals - %s"
+msgstr "الإيجارات - %s"

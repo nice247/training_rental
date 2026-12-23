@@ -44,12 +44,12 @@ msgid "Equipment Code"
 msgstr "رمز المعدة"
 
 #. module: training_rental
-#: model:ir.model.fields,field_description:training_rental.field_rental_equipment__daily_rate model:ir.model.fields,field_description:training_rental.field_rental_order_line__daily_rate code:addons/training_rental/wizards/rental_report_wizard.py:0
+#: model:ir.model.fields,field_description:training_rental.field_rental_equipment__daily_rate
 msgid "Daily Rate"
 msgstr "السعر اليومي"
 
 #. module: training_rental
-#: model:ir.model.fields,field_description:training_rental.field_rental_equipment__status model:ir.model.fields,field_description:training_rental.field_rental_order__status model_terms:ir.ui.view,arch_db:training_rental.view_rental_equipment_search model_terms:ir.ui.view,arch_db:training_rental.view_rental_order_search model_terms:ir.ui.view,arch_db:training_rental.report_rental_customer code:addons/training_rental/wizards/rental_report_wizard.py:0
+#: model:ir.model.fields,field_description:training_rental.field_rental_equipment__status
 msgid "Status"
 msgstr "الحالة"
 
@@ -59,27 +59,27 @@ msgid "Active"
 msgstr "نشط"
 
 #. module: training_rental
-#: model:ir.model.fields,field_description:training_rental.field_rental_equipment__tag_ids model_terms:ir.ui.view,arch_db:training_rental.view_rental_equipment_form
+#: model:ir.model.fields,field_description:training_rental.field_rental_equipment__tag_ids
 msgid "Tags"
 msgstr "الوسوم"
 
 #. module: training_rental
-#: model:ir.model.fields.selection,name:training_rental.selection__rental_equipment__status__available model_terms:ir.ui.view,arch_db:training_rental.view_rental_equipment_form model_terms:ir.ui.view,arch_db:training_rental.view_rental_equipment_search
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_equipment__status__available
 msgid "Available"
 msgstr "متاح"
 
 #. module: training_rental
-#: model:ir.model.fields.selection,name:training_rental.selection__rental_equipment__status__rented model_terms:ir.ui.view,arch_db:training_rental.view_rental_equipment_search
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_equipment__status__rented
 msgid "Rented"
 msgstr "مؤجر"
 
 #. module: training_rental
-#: model:ir.model.fields.selection,name:training_rental.selection__rental_equipment__status__reserved model_terms:ir.ui.view,arch_db:training_rental.view_rental_equipment_search
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_equipment__status__reserved
 msgid "Reserved"
 msgstr "محجوز"
 
 #. module: training_rental
-#: model:ir.model.fields.selection,name:training_rental.selection__rental_equipment__status__maintenance model_terms:ir.ui.view,arch_db:training_rental.view_rental_equipment_form model_terms:ir.ui.view,arch_db:training_rental.view_rental_equipment_search
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_equipment__status__maintenance
 msgid "Maintenance"
 msgstr "صيانة"
 
@@ -99,17 +99,17 @@ msgid "Color"
 msgstr "اللون"
 
 #. module: training_rental
-#: model:ir.model.fields,field_description:training_rental.field_rental_order__name model_terms:ir.ui.view,arch_db:training_rental.report_rental_customer code:addons/training_rental/wizards/rental_report_wizard.py:0
+#: model:ir.model.fields,field_description:training_rental.field_rental_order__name
 msgid "Reference"
 msgstr "المرجع"
 
 #. module: training_rental
-#: model:ir.model.fields,field_description:training_rental.field_rental_order__customer_id model_terms:ir.ui.view,arch_db:training_rental.view_rental_order_search model:ir.model.fields,field_description:training_rental.field_rental_report_wizard__customer_id code:addons/training_rental/wizards/rental_report_wizard.py:0
+#: model:ir.model.fields,field_description:training_rental.field_rental_order__customer_id
 msgid "Customer"
 msgstr "العميل"
 
 #. module: training_rental
-#: model:ir.model.fields,field_description:training_rental.field_rental_order__line_ids model:ir.ui.menu,name:training_rental.rental_equipment model_terms:ir.ui.view,arch_db:training_rental.view_rental_order_form
+#: model:ir.model.fields,field_description:training_rental.field_rental_order__line_ids
 msgid "Equipments"
 msgstr "المعدات"
 
@@ -119,7 +119,7 @@ msgid "Total Price"
 msgstr "السعر الإجمالي"
 
 #. module: training_rental
-#: model:ir.model.fields,field_description:training_rental.field_rental_order__order_date model_terms:ir.ui.view,arch_db:training_rental.report_rental_customer code:addons/training_rental/wizards/rental_report_wizard.py:0
+#: model:ir.model.fields,field_description:training_rental.field_rental_order__order_date
 msgid "Order Date"
 msgstr "تاريخ الطلب"
 
@@ -129,22 +129,22 @@ msgid "Customer Order Count"
 msgstr "عدد طلبات العميل"
 
 #. module: training_rental
-#: model:ir.model.fields.selection,name:training_rental.selection__rental_order__status__draft model_terms:ir.ui.view,arch_db:training_rental.view_rental_order_search
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_order__status__draft
 msgid "Draft"
 msgstr "مسودة"
 
 #. module: training_rental
-#: model:ir.model.fields.selection,name:training_rental.selection__rental_order__status__confirmed model_terms:ir.ui.view,arch_db:training_rental.view_rental_order_search model:ir.model.fields.selection,name:training_rental.selection__rental_report_wizard__status_filter__confirmed
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_order__status__confirmed
 msgid "Confirmed"
 msgstr "مؤكد"
 
 #. module: training_rental
-#: model:ir.model.fields.selection,name:training_rental.selection__rental_order__status__done model_terms:ir.ui.view,arch_db:training_rental.view_rental_order_form model_terms:ir.ui.view,arch_db:training_rental.view_rental_order_search model:ir.model.fields.selection,name:training_rental.selection__rental_report_wizard__status_filter__done
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_order__status__done
 msgid "Done"
 msgstr "منجز"
 
 #. module: training_rental
-#: model:ir.model.fields.selection,name:training_rental.selection__rental_order__status__cancel model_terms:ir.ui.view,arch_db:training_rental.view_rental_order_form model_terms:ir.ui.view,arch_db:training_rental.view_rental_order_search model:ir.model.fields.selection,name:training_rental.selection__rental_report_wizard__status_filter__cancel
+#: model:ir.model.fields.selection,name:training_rental.selection__rental_order__status__cancel
 msgid "Cancelled"
 msgstr "ملغي"
 
@@ -154,17 +154,17 @@ msgid "Order"
 msgstr "الطلب"
 
 #. module: training_rental
-#: model:ir.model.fields,field_description:training_rental.field_rental_order_line__equipment_id code:addons/training_rental/wizards/rental_report_wizard.py:0
+#: model:ir.model.fields,field_description:training_rental.field_rental_order_line__equipment_id
 msgid "Equipment"
 msgstr "المعدة"
 
 #. module: training_rental
-#: model:ir.model.fields,field_description:training_rental.field_rental_order_line__quantity code:addons/training_rental/wizards/rental_report_wizard.py:0
+#: model:ir.model.fields,field_description:training_rental.field_rental_order_line__quantity
 msgid "Quantity"
 msgstr "الكمية"
 
 #. module: training_rental
-#: model:ir.model.fields,field_description:training_rental.field_rental_order_line__amount code:addons/training_rental/wizards/rental_report_wizard.py:0
+#: model:ir.model.fields,field_description:training_rental.field_rental_order_line__amount
 msgid "Amount"
 msgstr "المبلغ"
 
@@ -209,12 +209,12 @@ msgid "Rentals - %s"
 msgstr "الإيجارات - %s"
 
 #. module: training_rental
-#: model:ir.ui.menu,name:training_rental.rental_root model_terms:ir.ui.view,arch_db:training_rental.view_partner_form_rental
+#: model:ir.ui.menu,name:training_rental.rental_root
 msgid "Rentals"
 msgstr "الإيجارات"
 
 #. module: training_rental
-#: model:ir.ui.menu,name:training_rental.rental_order model_terms:ir.ui.view,arch_db:training_rental.view_rental_order_form
+#: model:ir.ui.menu,name:training_rental.rental_order
 msgid "Orders"
 msgstr "الطلبات"
 
@@ -229,7 +229,7 @@ msgid "Rental Orders"
 msgstr "طلبات الإيجار"
 
 #. module: training_rental
-#: model:ir.actions.act_window,name:training_rental.action_rental_report_wizard model:ir.actions.act_window,name:training_rental.action_rental_report_wizard_partner model:ir.actions.report,name:training_rental.action_report_rental_customer model_terms:ir.ui.view,arch_db:training_rental.res_partner_view_form_rental_report model_terms:ir.ui.view,arch_db:training_rental.rental_report_wizard_view_form model_terms:ir.ui.view,arch_db:training_rental.report_rental_customer
+#: model:ir.actions.act_window,name:training_rental.action_rental_report_wizard
 msgid "Rental Report"
 msgstr "تقرير الإيجارات"
 
@@ -244,7 +244,7 @@ msgid "Create your first rental order"
 msgstr "أنشئ أول طلب إيجار لك"
 
 #. module: training_rental
-#: model_terms:ir.ui.view,arch_db:training_rental.view_rental_equipment_form model_terms:ir.ui.view,arch_db:training_rental.view_rental_equipment_search
+#: model_terms:ir.ui.view,arch_db:training_rental.view_rental_equipment_form
 msgid "Archived"
 msgstr "مؤرشف"
 
@@ -264,7 +264,7 @@ msgid "Confirm"
 msgstr "تأكيد"
 
 #. module: training_rental
-#: model_terms:ir.ui.view,arch_db:training_rental.view_rental_order_form model_terms:ir.ui.view,arch_db:training_rental.rental_report_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:training_rental.view_rental_order_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -289,7 +289,7 @@ msgid "Status:"
 msgstr "الحالة:"
 
 #. module: training_rental
-#: model_terms:ir.ui.view,arch_db:training_rental.report_rental_customer code:addons/training_rental/wizards/rental_report_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:training_rental.report_rental_customer
 msgid "Total"
 msgstr "الإجمالي"
 
